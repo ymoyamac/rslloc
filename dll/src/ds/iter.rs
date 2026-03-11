@@ -9,6 +9,9 @@ pub struct Iter<'a, T> {
     _marker: PhantomData<&'a T>,
 }
 
+unsafe impl<T: Send> Send for Iter<'_, T> {}
+unsafe impl<T: Sync> Sync for Iter<'_, T> {}
+
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
     fn next(&mut self) -> Option<Self::Item> {

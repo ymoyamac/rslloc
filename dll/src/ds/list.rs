@@ -13,6 +13,9 @@ pub struct LinkedList<T> {
     _marker: PhantomData<T>,
 }
 
+unsafe impl<T: Send> Send for LinkedList<T> {}
+unsafe impl<T: Sync> Sync for LinkedList<T> {}
+
 impl<T> LinkedList<T> {
     pub fn new() -> Self {
         Self {
