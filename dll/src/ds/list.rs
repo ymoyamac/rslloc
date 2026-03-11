@@ -1,6 +1,6 @@
 use std::marker::PhantomData;
 
-use crate::dll::{Node, Pointer};
+use crate::ds::{Node, Pointer};
 
 pub struct LinkedList<T> {
     pub size: usize,
@@ -167,8 +167,6 @@ mod tests {
         assert_eq!(0, list.size());
     }
 
-    // ── push_front ───────────────────────────────────────────────────────────
-
     #[test]
     fn push_front_single_element() {
         let mut list = LinkedList::<i32>::new();
@@ -183,7 +181,6 @@ mod tests {
         list.push_front(1);
         list.push_front(2);
         list.push_front(99);
-        // El último en entrar por el frente es el nuevo head
         assert_eq!(Some(&99), list.front());
         assert_eq!(3, list.size());
     }
@@ -192,11 +189,8 @@ mod tests {
     fn push_front_updates_back_on_first_insert() {
         let mut list = LinkedList::<i32>::new();
         list.push_front(7);
-        // Con un solo elemento head y tail deben coincidir
         assert_eq!(list.front(), list.back());
     }
-
-    // ── push_back ────────────────────────────────────────────────────────────
 
     #[test]
     fn push_back_single_element() {
@@ -212,7 +206,6 @@ mod tests {
         list.push_back(1);
         list.push_back(2);
         list.push_back(99);
-        // El primero insertado por atrás sigue siendo el front
         assert_eq!(Some(&1), list.front());
         assert_eq!(Some(&99), list.back());
         assert_eq!(3, list.size());
@@ -224,8 +217,6 @@ mod tests {
         list.push_back(5);
         assert_eq!(list.front(), list.back());
     }
-
-    // ── front / back (acceso) ────────────────────────────────────────────────
 
     #[test]
     fn front_returns_none_on_empty_list() {
@@ -259,8 +250,6 @@ mod tests {
         assert_eq!(Some(&200), list.back());
     }
 
-    // ── pop_front ────────────────────────────────────────────────────────────
-
     #[test]
     fn pop_front_on_empty_list_returns_none() {
         let mut list = LinkedList::<i32>::new();
@@ -287,8 +276,6 @@ mod tests {
         assert_eq!(None, list.front());
         assert_eq!(None, list.back());
     }
-
-    // ── pop_back ─────────────────────────────────────────────────────────────
 
     #[test]
     fn pop_back_on_empty_list_returns_none() {
@@ -318,8 +305,6 @@ mod tests {
         assert_eq!(None, list.back());
     }
 
-    // ── combinaciones front/back ─────────────────────────────────────────────
-
     #[test]
     fn mixed_push_front_and_back() {
         let mut list = LinkedList::<i32>::new();
@@ -344,8 +329,6 @@ mod tests {
         assert_eq!(1, list.size());
     }
 
-    // ── first / last (acceso al Node) ────────────────────────────────────────
-
     #[test]
     fn first_returns_none_on_empty() {
         let list = LinkedList::<i32>::new();
@@ -364,8 +347,6 @@ mod tests {
         list.push_back(42);
         assert_eq!(list.first().unwrap().data(), list.last().unwrap().data());
     }
-
-    // ── tipos genéricos ──────────────────────────────────────────────────────
 
     #[test]
     fn works_with_strings() {

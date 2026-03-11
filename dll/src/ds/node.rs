@@ -1,4 +1,4 @@
-use crate::dll::Pointer;
+use crate::ds::Pointer;
 use std::ptr::NonNull;
 
 #[derive(Debug)]
