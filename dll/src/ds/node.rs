@@ -3,7 +3,7 @@ use std::ptr::NonNull;
 
 #[derive(Debug)]
 pub struct Node<T> {
-    data: T,
+    pub data: T,
     pub prev: Pointer<Self>,
     pub next: Pointer<Self>,
 }

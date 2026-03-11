@@ -63,8 +63,8 @@ impl<T> LinkedList<T> {
         unsafe {
             let new_node = Node::new_ptr(data);
             if let Some(head) = self.head {
-                (*head.as_ptr()).next = Some(new_node);
-                (*new_node.as_ptr()).prev = Some(head);
+                (*head.as_ptr()).prev = Some(new_node);
+                (*new_node.as_ptr()).next = Some(head);
             } else {
                 self.tail = Some(new_node);
             }
@@ -88,30 +88,34 @@ impl<T> LinkedList<T> {
     }
 
     pub fn pop_front(&mut self) -> Option<T> {
-        unsafe {
-            let head = self.head?;
-            let next = (*head.as_ptr()).prev;
-            if let Some(new_head) = next {
-                (*new_head.as_ptr()).next = None;
+        self.head.map(|head| unsafe {
+            let boxed_node = Box::from_raw(head.as_ptr());
+            let data = boxed_node.data;
+
+            self.head = boxed_node.next;
+            if let Some(new_head) = self.head {
+                (*new_head.as_ptr()).prev = None;
             } else {
                 self.tail = None;
             }
+
             self.size -= 1;
-            let boxed = Box::from_raw(head.as_ptr());
-            let data = boxed.data_into();
-            Some(data)
-        }
+            data
+        })
     }
 
     pub fn pop_back(&mut self) -> Option<T> {
         self.tail.map(|tail| unsafe {
-            let data: T = Box::from_raw(tail.as_ptr()).data_into();
-            self.tail = Box::from_raw(tail.as_ptr()).prev;
-            if let Some(tail) = self.tail {
-                (*tail.as_ptr()).prev = None
+            let boxed_node = Box::from_raw(tail.as_ptr());
+            let data = boxed_node.data;
+
+            self.tail = boxed_node.prev;
+            if let Some(new_tail) = self.tail {
+                (*new_tail.as_ptr()).next = None
             } else {
-                self.head = None
+                self.head = None;
             }
+
             self.size -= 1;
             data
         })
@@ -308,9 +312,9 @@ mod tests {
     #[test]
     fn mixed_push_front_and_back() {
         let mut list = LinkedList::<i32>::new();
-        list.push_back(2); // [2]
-        list.push_front(1); // [1, 2]
-        list.push_back(3); // [1, 2, 3]
+        list.push_back(2);
+        list.push_front(1);
+        list.push_back(3);
         assert_eq!(Some(&1), list.front());
         assert_eq!(Some(&3), list.back());
         assert_eq!(3, list.size());

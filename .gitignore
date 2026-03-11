@@ -1,1 +1,16 @@
+# Rust build artifacts
 /target
+dll/target
+
+# Cargo.lock (ignorar en librerías, commitear en binarios)
+Cargo.lock
+dll/Cargo.lock
+
+# Editor y herramientas
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# flycheck (Emacs/LSP)
+flycheck*
