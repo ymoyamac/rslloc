@@ -15,7 +15,7 @@ unsafe impl<T: Sync> Sync for Iter<'_, T> {}
 impl<'a, T> Iterator for Iter<'a, T> {
     type Item = &'a T;
     fn next(&mut self) -> Option<Self::Item> {
-        if self.size > 1 {
+        if self.size > 0 {
             self.head.map(|node| unsafe {
                 self.size -= 1;
                 self.head = (*node.as_ptr()).next;
@@ -33,7 +33,7 @@ impl<'a, T> Iterator for Iter<'a, T> {
 
 impl<T> DoubleEndedIterator for Iter<'_, T> {
     fn next_back(&mut self) -> Option<Self::Item> {
-        if self.size > 1 {
+        if self.size > 0 {
             self.tail.map(|node| unsafe {
                 self.size -= 1;
                 self.tail = (*node.as_ptr()).prev;

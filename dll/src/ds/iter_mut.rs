@@ -15,11 +15,7 @@ impl<'a, T> Iterator for IterMut<'a, T> {
     type Item = &'a mut T;
 
     fn next(&mut self) -> Option<Self::Item> {
-        // While self.head == self.tail is a tempting condition to check here,
-        // it won't do the right for yielding the last element! That sort of
-        // thing only works for arrays because of "one-past-the-end" pointers.
         if self.size > 0 {
-            // We could unwrap head, but this is safer and easier
             self.head.map(|node| unsafe {
                 self.size -= 1;
                 self.head = (*node.as_ptr()).next;
